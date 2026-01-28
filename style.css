@@ -1,0 +1,49 @@
+/* ----------------- Background Decorations ----------------- */
+body {
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before, body::after {
+    content: "";
+    position: fixed;
+    width: 200px;
+    height: 200px;
+    background-image: url('https://i.imgur.com/0bLQvsJ.png'); /* pastel pink flower */
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body::before {
+    top: 10px;
+    left: 10px;
+    transform: rotate(-15deg);
+}
+
+body::after {
+    bottom: 20px;
+    right: 20px;
+    transform: rotate(20deg);
+}
+
+/* ----------------- Page Container ----------------- */
+.container {
+    position: relative;
+    z-index: 1; /* Ensure content stays above flowers */
+}
+
+/* ----------------- Smooth Page Transitions ----------------- */
+html {
+    scroll-behavior: smooth;
+}
+
+a {
+    transition: all 0.3s ease;
+}
+
+button {
+    transition: all 0.3s ease;
+}

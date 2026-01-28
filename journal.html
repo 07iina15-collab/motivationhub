@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Motivation Hub - Journal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <div>🌸 Motivation Hub</div>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="journal.html">Journal</a>
+        <a href="goals.html">Goals</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h1>📖 Daily Journal</h1>
+    <label>Date</label>
+    <input type="date" id="date">
+    <label>Today's Thoughts</label>
+    <textarea id="journal" placeholder="Write how you feel today..."></textarea>
+    <button onclick="saveEntry()">Save Entry</button>
+
+    <h2>Saved Entry</h2>
+    <div class="saved" id="savedEntry">No entry yet.</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
