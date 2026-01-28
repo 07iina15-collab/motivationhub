@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Motivation Hub</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom, #ffe4e1, #fff0f5);
+    margin: 0;
+    padding: 0;
+    position: relative;
+    overflow-x: hidden;
+    opacity: 0;
+    transition: opacity 0.8s;
+}
+
+/* ----------------- Background Flowers ----------------- */
+body::before, body::after {
+    content: "";
+    position: fixed;
+    width: 200px;
+    height: 200px;
+    background-image: url('https://i.imgur.com/0bLQvsJ.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 0;
+}
+body::before { top: 10px; left: 10px; transform: rotate(-15deg);}
+body::after { bottom: 20px; right: 20px; transform: rotate(20deg); }
+
+nav {
+    background: #ffb6c1;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    z-index: 1;
+    position: relative;
+}
+nav a {
+    margin: 0 15px;
+    font-weight: 600;
+    color: #fff;
+    transition: 0.3s;
+}
+nav a:hover { color: #ffe4e1; transform: scale(1.2) rotate(2deg); }
+
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    background: #ffffffcc;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+    position: relative;
+    z-index: 1;
+}
+.container:hover { transform: translateY(-8px) scale(1.02); }
+
+h1, h2 { color: #d1477b; text-align: center; }
+p.quote { text-align: center; font-style: italic; color: #a43f6d; margin-bottom: 20px; font-size: 1.1em; }
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #ffb6c1;
+    margin-top: 10px;
+    margin-bottom: 15px;
+    background: #fff0f5;
+    transition: 0.3s;
+}
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #ff69b4;
+    box-shadow: 0 0 8px rgba(255,105,180,0.3);
+}
+textarea { height: 140px; resize: none; }
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: #ff69b4;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+button:hover { transform: scale(1.08) rotate(-1deg); box-shadow: 0 5px 15px rgba(255,105,180,0.3); }
+
+.saved, ul {
+    background: #ffe4e1;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 10px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+}
+ul { list-style-type: disc; padding-left: 20px; }
+
+footer { text-align: center; margin: 30px 0 10px 0; color: #d1477b; font-weight: 500; font-size: 0.9em; }
+
+</style>
+</head>
+<body>
+
+<nav>
+    <div>🌸 Motivation Hub</div>
+    <div>
+        <a href="#home">🏡 Home</a>
+        <a href="#journal">📖 Journal</a>
+        <a href="#goals">🎯 Goals</a>
+    </div>
+</nav>
+
+<div class="container" id="home">
+    <h1>🏡 Welcome to Motivation Hub</h1>
+    <p class="quote" id="quote"></p>
+    <p>Track your daily thoughts, goals, and habits in one calm and beautiful space.</p>
+</div>
+
+<div class="container" id="journal">
+    <h1>📖 Daily Journal</h1>
+    <label>Date</label>
+    <input type="date" id="date">
+    <label>Today's Thoughts</label>
+    <textarea id="journalEntry" placeholder="Write how you feel today..."></textarea>
+    <button onclick="saveEntry()">Save Entry</button>
+
+    <h2>Saved Entry ✨</h2>
+    <div class="saved" id="savedEntry">No entry yet.</div>
+</div>
+
+<div class="container" id="goals">
+    <h1>🎯 My Goals</h1>
+    <input type="text" id="goalInput" placeholder="Enter a goal">
+    <button onclick="addGoal()">Add Goal</button>
+    <ul id="goalList"></ul>
+</div>
+
+<footer>© 2026 Motivation Hub 🌸</footer>
+
+<script>
+// Fade-in page
+window.onload = () => { document.body.style.opacity = 1; }
+
+// Quotes
+const quotes = [
+    "Small steps every day lead to big change.",
+    "You are becoming better than yesterday.",
+    "Consistency beats motivation.",
+    "Your future self will thank you."
+];
+const quoteEl = document.getElementById("quote");
+quoteEl.innerText = quotes[Math.floor(Math.random() * quotes.length)];
+
+// Journal
+const dateInput = document.getElementById("date");
+dateInput.valueAsDate = new Date();
+
+function saveEntry() {
+    const date = dateInput.value;
+    const text = document.getElementById("journalEntry").value;
+    if(!text){ alert("Please write something."); return; }
+    localStorage.setItem("journal_" + date, text);
+    showEntry();
+}
+function showEntry() {
+    const date = dateInput.value;
+    const saved = localStorage.getItem("journal_" + date);
+    document.getElementById("savedEntry").innerText = saved || "No entry for this date.";
+}
+dateInput.addEventListener("change", showEntry);
+showEntry();
+
+// Goals
+function addGoal() {
+    const input = document.getElementById("goalInput");
+    const goal = input.value;
+    if(!goal) return;
+    const goals = JSON.parse(localStorage.getItem("goals")||"[]");
+    goals.push(goal);
+    localStorage.setItem("goals", JSON.stringify(goals));
+    input.value = "";
+    showGoals();
+}
+function showGoals() {
+    const list = document.getElementById("goalList");
+    const goals = JSON.parse(localStorage.getItem("goals")||"[]");
+    list.innerHTML = "";
+    goals.forEach(g => { const li=document.createElement("li"); li.textContent=g; list.appendChild(li); });
+}
+showGoals();
+</script>
+</body>
+</html>
